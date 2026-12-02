@@ -150,6 +150,32 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     description: 'Floor-length evening mermaid gown combining a royal blue structured corset bodice, sheer black sleeves with multicolor mosaic cuffs, a checkered front panel, and a ruffled mermaid hem.',
     sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_petal_cascade_dress',
+    name: 'The Petal Cascade Dress',
+    category: 'women',
+    subcategory: 'Dresses & Gowns',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/petal-cascade-dress.jpg',
+    badge: 'Exclusive',
+    inStock: true,
+    description: 'Midi A-line dress featuring a plunging V-neck sleeveless bodice finished with ivory 3D organza petals and a voluminous skirt layered in watercolor blush-pink organza petals.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_tweed_peplum_suit',
+    name: 'The Tweed Peplum Suit',
+    category: 'women',
+    subcategory: 'Tops & Sets',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/tweed-peplum-suit.jpg',
+    badge: 'New',
+    inStock: true,
+    description: 'Tailored charcoal-black speckled boucle tweed two-piece suit with a square-neck long-sleeve button-front peplum top and matching below-the-knee pencil skirt.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
   }
 ];
 

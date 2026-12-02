@@ -31,6 +31,7 @@ const CheckoutView = React.lazy(() => import('./components/CheckoutView.tsx'));
 const OrderStatusView = React.lazy(() => import('./components/OrderStatusView.tsx'));
 
 import { Product, CartItem, Order } from './types.ts';
+import { PRODUCTS as INITIAL_PRODUCTS } from './data.ts';
 
 export const LEGACY_MOCK_IDS = new Set([
   'prod_1789572165350',
@@ -164,14 +165,16 @@ export default function App() {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed)) {
           const clean = parsed.filter((p: Product) => !isLegacyMock(p));
-          if (clean.length !== parsed.length) {
-            localStorage.setItem('nnepa_foriwaa_products', JSON.stringify(clean));
+          if (clean.length > 0) {
+            if (clean.length !== parsed.length) {
+              localStorage.setItem('nnepa_foriwaa_products', JSON.stringify(clean));
+            }
+            return clean;
           }
-          return clean;
         }
       }
     } catch {}
-    return [];
+    return INITIAL_PRODUCTS;
   });
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const [adminToken, setAdminToken] = useState<string | null>(() => {
@@ -363,30 +366,33 @@ export default function App() {
       }
 
       const cleanResolved = resolvedProducts.filter((p) => !isLegacyMock(p));
-      setProducts(cleanResolved);
+      const finalProducts = cleanResolved.length > 0 ? cleanResolved : INITIAL_PRODUCTS;
+      setProducts(finalProducts);
       try {
-        localStorage.setItem('nnepa_foriwaa_products', JSON.stringify(cleanResolved));
+        localStorage.setItem('nnepa_foriwaa_products', JSON.stringify(finalProducts));
       } catch {}
       return;
     }
 
-    // Server was unreached, fall back to offline local storage
+    // Server was unreached, fall back to offline local storage or initial catalog
     try {
       const cached = localStorage.getItem('nnepa_foriwaa_products');
       if (cached) {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed)) {
           const cleanCached = parsed.filter((p: Product) => !isLegacyMock(p));
-          setProducts(cleanCached);
-          try {
-            localStorage.setItem('nnepa_foriwaa_products', JSON.stringify(cleanCached));
-          } catch {}
-          return;
+          if (cleanCached.length > 0) {
+            setProducts(cleanCached);
+            try {
+              localStorage.setItem('nnepa_foriwaa_products', JSON.stringify(cleanCached));
+            } catch {}
+            return;
+          }
         }
       }
     } catch {}
 
-    setProducts([]);
+    setProducts(INITIAL_PRODUCTS);
   };
 
   const showToast = (message: string) => {

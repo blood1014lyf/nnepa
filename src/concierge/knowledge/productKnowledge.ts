@@ -80,7 +80,14 @@ const KNOWN_MATERIAL_TERMS: Array<{ pattern: RegExp; label: string }> = [
   { pattern: /\bcast-brass adinkra\b|\bbrass\b/i, label: 'cast-brass Adinkra hardware' },
   { pattern: /\bsatin\b/i, label: 'satin interior' },
   { pattern: /\braffia\b/i, label: 'hand-crocheted natural raffia' },
-  { pattern: /\bcalfskin\b/i, label: 'supple calfskin trim' }
+  { pattern: /\bcalfskin\b/i, label: 'supple calfskin trim' },
+  { pattern: /\bboucle tweed\b|\btweed\b/i, label: 'woven tweed' },
+  { pattern: /\bfloral lace\b|\blace\b/i, label: 'floral lace' },
+  { pattern: /\borganza\b/i, label: 'sheer organza' },
+  { pattern: /\bchiffon\b/i, label: 'flowing chiffon' },
+  { pattern: /\bjacquard\b/i, label: 'woven jacquard' },
+  { pattern: /\bwax print\b/i, label: 'African wax print' },
+  { pattern: /\bbatik\b|\badire\b/i, label: 'hand-dyed batik/adire cloth' }
 ];
 
 export function extractPublishedMaterials(product: Product): string[] {
@@ -159,7 +166,7 @@ export function deriveFitSummary(product: Product): string | null {
 }
 
 export function formatCurrencyGHS(amount: number): string {
-  return `GH₵ ${amount.toLocaleString()}`;
+  return amount > 0 ? `GH₵ ${amount.toLocaleString()}` : 'Price on Request';
 }
 
 export function getCategoryLabel(category: Product['category']): string {
