@@ -9,6 +9,58 @@ export const HERO_SLIDES: HeroSlide[] = [];
 
 export const PRODUCTS: Product[] = [
   {
+    id: 'nf_plum_petal_gown',
+    name: 'The Plum Petal Gown',
+    category: 'women',
+    subcategory: 'Dresses & Gowns',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/plum-petal-gown.jpg',
+    badge: 'Bestseller',
+    inStock: true,
+    description: 'Deep plum sheer organza and satin ballgown with tie-bow straps, 3D plum organza flower clusters across the sweetheart bodice, a sculpted hip bow with layered petal ruffles, and arched geometric appliqué panels.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_regal_tailored_set',
+    name: 'The Regal Tailored Set',
+    category: 'women',
+    subcategory: 'Tops & Sets',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/regal-tailored-set.jpg',
+    badge: 'Exclusive',
+    inStock: true,
+    description: 'Deep plum floral jacquard tailored two-piece set featuring a long-sleeve notched-lapel peplum blazer with a contrasting olive-green double-breasted corset waist insert and matching tailored shorts.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_indigo_fringe_boubou',
+    name: 'The Striped Indigo Fringe Boubou',
+    category: 'women',
+    subcategory: 'Kaftans & Agbada',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/indigo-fringe-boubou.jpg',
+    badge: 'New',
+    inStock: true,
+    description: 'Vibrant cobalt and white hand-dyed batik striped V-neck boubou kaftan finished with striped woven neckline trim, two front patch pockets, and long flowing cobalt hem fringe.',
+    sizes: ['One Size', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_midnight_embellished_gown',
+    name: 'The Midnight Embellished Gown',
+    category: 'women',
+    subcategory: 'Dresses & Gowns',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/midnight-embellished-gown.jpg',
+    badge: 'Exclusive',
+    inStock: true,
+    description: 'Evening gown pairing sculpted sheer black organza petal sleeves and a black-piped sweetheart corset bodice with a draped black chiffon hip wrap and a gold-and-navy feather jacquard column skirt.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
     id: 'nf_emerald_tailored_set',
     name: 'The Emerald Tailored Set',
     category: 'women',
