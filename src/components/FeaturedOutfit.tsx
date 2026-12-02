@@ -85,7 +85,7 @@ export default function FeaturedOutfit({ outfit, onViewDetails }: FeaturedOutfit
             ref={videoRef}
             src={featuredVideo}
             width={1080}
-            height={1920}
+            height={1440}
             autoPlay
             muted
             playsInline
