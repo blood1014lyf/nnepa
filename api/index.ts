@@ -7,6 +7,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import crypto from 'crypto';
+import { PRODUCTS as INITIAL_PRODUCTS } from '../src/data.ts';
 
 export interface Product {
   id: string;
@@ -115,6 +116,10 @@ function loadProducts(): Product[] {
     }
   } catch (err) {
     // fallback
+  }
+
+  if (list.length === 0 && Array.isArray(INITIAL_PRODUCTS)) {
+    list = INITIAL_PRODUCTS;
   }
 
   return list.filter((p) => p && p.id && !LEGACY_MOCK_IDS.has(p.id));

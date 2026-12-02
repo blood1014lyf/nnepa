@@ -7,7 +7,151 @@ import type { Product, HeroSlide, Look, Testimonial } from './types.ts';
 
 export const HERO_SLIDES: HeroSlide[] = [];
 
-export const PRODUCTS: Product[] = [];
+export const PRODUCTS: Product[] = [
+  {
+    id: 'nf_emerald_tailored_set',
+    name: 'The Emerald Tailored Set',
+    category: 'women',
+    subcategory: 'Tops & Sets',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/emerald-tailored-set.jpg',
+    badge: 'New',
+    inStock: true,
+    description: 'Two-piece emerald woven tweed set featuring a short-sleeve notched-lapel peplum jacket with a single floral waist button and matching floor-length wide-leg trousers.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_amethyst_heritage_set',
+    name: 'The Amethyst Heritage Set',
+    category: 'women',
+    subcategory: 'Tops & Sets',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/amethyst-heritage-set.jpg',
+    badge: 'New',
+    inStock: true,
+    description: 'Structured multicolor floral brocade corset top with purple tie-shoulder straps and a pointed waist, paired with pleated wide-leg amethyst woven trousers.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_striped_heritage_vest',
+    name: 'The Striped Heritage Vest',
+    category: 'women',
+    subcategory: 'Dresses & Gowns',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/striped-heritage-vest.jpg',
+    badge: 'New',
+    inStock: true,
+    description: 'Sleeveless button-down collared vest mini dress cut from vibrant multicolored Ghanaian striped cloth, finished with two front patch pockets trimmed in natural raffia fringe.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_sapphire_patchwork_boubou',
+    name: 'The Sapphire Patchwork Boubou',
+    category: 'women',
+    subcategory: 'Kaftans & Agbada',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/sapphire-patchwork-boubou.jpg',
+    badge: 'New',
+    inStock: true,
+    description: 'Relaxed floor-length sapphire blue V-neck boubou with side hem slits, woven striped neckline trim, and hand-placed multicolor Ghanaian woven patchwork squares.',
+    sizes: ['One Size', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_yellow_heritage_trousers',
+    name: 'The Yellow-Accented Heritage Trousers',
+    category: 'women',
+    subcategory: 'Tops & Sets',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/yellow-heritage-trousers.jpg',
+    badge: 'New',
+    inStock: true,
+    description: 'Drawstring high-waisted wide-leg African wax print trousers featuring bold yellow structured cargo flap pockets, styled with a fitted yellow sleeveless top.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_golden_tiered_ensemble',
+    name: 'The Golden Tiered Ensemble',
+    category: 'women',
+    subcategory: 'Tops & Sets',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/golden-tiered-ensemble.jpg',
+    badge: 'Exclusive',
+    inStock: true,
+    description: 'Marigold yellow two-piece set pairing a fitted crop top with a chunky wooden beaded halter strap and a high-waisted floor-length pleated skirt with a hip peplum.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_ivory_pleated_dress',
+    name: 'The Ivory Pleated Dress',
+    category: 'women',
+    subcategory: 'Dresses & Gowns',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/ivory-pleated-dress.jpg',
+    badge: 'New',
+    inStock: true,
+    description: 'Clean ivory cap-sleeve mini dress with a boat neckline, fitted waist bodice, asymmetrical draped hip panel, and a finely accordion-pleated A-line skirt.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_ivory_lace_gown',
+    name: 'The Ivory Lace Gown',
+    category: 'women',
+    subcategory: 'Dresses & Gowns',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/ivory-lace-gown.jpg',
+    badge: 'Exclusive',
+    inStock: true,
+    description: 'Full-length ivory floral lace mermaid gown with a structured sweetheart boned corset bodice, sheer high-neck long-sleeve lace overlay, and a scalloped lace train.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_golden_bloom_mini',
+    name: 'The Golden Bloom Mini',
+    category: 'women',
+    subcategory: 'Dresses & Gowns',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/golden-bloom-mini.jpg',
+    badge: 'Exclusive',
+    inStock: true,
+    description: 'Sculpted fit-and-flare mini dress in textured yellow and blue abstract colorblock fabric with double straps, twin 3D yellow fabric rose blooms at the bust, and a scalloped hem.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_sapphire_bow_dress',
+    name: 'The Sapphire Bow Dress',
+    category: 'women',
+    subcategory: 'Dresses & Gowns',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/sapphire-bow-dress.jpg',
+    badge: 'New',
+    inStock: true,
+    description: 'Knee-length tailored puff-sleeve sheath dress in multicolor chevron woven print with a solid sapphire shawl lapel collar, front buttons, and a structured waist bow sash.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'nf_mosaic_elegance_gown',
+    name: 'The Mosaic Elegance Gown',
+    category: 'women',
+    subcategory: 'Dresses & Gowns',
+    price: 0,
+    rating: 5,
+    imageUrl: '/assets/products/mosaic-elegance-gown.jpg',
+    badge: 'Exclusive',
+    inStock: true,
+    description: 'Floor-length evening mermaid gown combining a royal blue structured corset bodice, sheer black sleeves with multicolor mosaic cuffs, a checkered front panel, and a ruffled mermaid hem.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  }
+];
 
 export const LOOKS: Look[] = [];
 

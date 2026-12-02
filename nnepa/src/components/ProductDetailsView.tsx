@@ -30,7 +30,7 @@ export default function ProductDetailsView({
   const activeMenRow = MEN_SIZE_CHART.find((r) => r.alphaSize === selectedSize) || MEN_SIZE_CHART[2];
 
   const formatPrice = (price: number) => {
-    return `GH₵ ${price.toLocaleString()}`;
+    return price > 0 ? `GH₵ ${price.toLocaleString()}` : 'Price on Request';
   };
 
   // Pre-filled WhatsApp direct ordering link

@@ -41,7 +41,7 @@ export default function ProductCard({
   };
 
   const formatPrice = (price: number) => {
-    return `GH₵ ${price.toLocaleString()}`;
+    return price > 0 ? `GH₵ ${price.toLocaleString()}` : 'Price on Request';
   };
 
   return (
