@@ -406,7 +406,7 @@ export default function FeaturedOutfit({
         <div
           ref={trackRef}
           onScroll={handleTrackScroll}
-          className="flex items-end overflow-x-auto snap-x snap-mandatory scroll-smooth px-[11vw] sm:px-[24vw] lg:px-[31vw] gap-4 sm:gap-10 lg:gap-14"
+          className="flex items-end overflow-x-auto snap-x snap-mandatory scroll-smooth px-[16vw] sm:px-[24vw] lg:px-[31vw] gap-0 sm:gap-8 lg:gap-12"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
         >
           {slides.map((slide, idx) => {
@@ -415,7 +415,7 @@ export default function FeaturedOutfit({
               <article
                 key={slide.id}
                 data-bestseller-slide
-                className="shrink-0 snap-center w-[78vw] max-w-[360px] sm:w-[50vw] sm:max-w-[420px] lg:w-[36vw] lg:max-w-[440px] flex flex-col items-center transition-all duration-500 ease-out"
+                className="shrink-0 snap-center w-[68vw] max-w-[340px] sm:w-[48vw] sm:max-w-[420px] lg:w-[36vw] lg:max-w-[440px] flex flex-col items-center transition-all duration-500 ease-out"
                 style={{
                   opacity: isActive ? 1 : 0.78,
                   transform: isActive ? 'scale(1)' : 'scale(0.93)',
