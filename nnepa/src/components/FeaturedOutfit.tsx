@@ -87,6 +87,7 @@ export default function FeaturedOutfit({ outfit, onViewDetails }: FeaturedOutfit
             width={1080}
             height={1920}
             autoPlay
+            loop
             muted
             playsInline
             preload="auto"
