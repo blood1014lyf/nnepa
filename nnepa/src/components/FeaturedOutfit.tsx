@@ -32,10 +32,10 @@ const BESTSELLER_SLIDES: BestsellerSlide[] = [
     src: '/assets/videos/bestseller_golden_alpha.mp4',
   },
   {
-    id: 'plum-petal-gown',
-    productId: 'nf_plum_petal_gown',
-    fallbackName: 'The Plum Petal Gown',
-    src: '/assets/videos/bestseller_plum_alpha.mp4',
+    id: 'emerald-tailored-set',
+    productId: 'nf_emerald_tailored_set',
+    fallbackName: 'The Emerald Tailored Set',
+    src: '/assets/videos/bestseller_emerald_alpha.mp4',
   },
 ];
 
