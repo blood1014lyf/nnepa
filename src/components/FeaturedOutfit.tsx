@@ -2,8 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Single featured bestseller showcase rendered via WebGL packed-alpha transparency
- * so the model blends seamlessly into the pure white background with zero box or edge seam.
+ * Single featured bestseller showcase ("Our Bestseller") on the signature warm cream
+ * and pale-lilac organic curved backdrop, rendering the realistic 360° gold cutout model
+ * via WebGL packed-alpha transparency with crisp, natural edges.
  */
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -155,39 +156,95 @@ export default function FeaturedOutfit({ outfit, onViewDetails }: FeaturedOutfit
     };
   }, []);
 
+  const displayName = outfit?.name || 'The Golden Tiered Ensemble';
+  const price = outfit?.price ?? 0;
+  const formattedPrice = price > 0 ? `GH₵ ${price.toLocaleString()}` : 'Price on Request';
+
   return (
-    <section id="featured-outfit" className="w-full bg-pearl pt-12 pb-14 sm:pt-16 sm:pb-20 select-none">
+    <section
+      id="featured-outfit"
+      aria-label="Our Bestseller"
+      className="relative w-full overflow-hidden py-14 sm:py-20 lg:py-24 select-none"
+      style={{ backgroundColor: '#FBF7F2' }}
+    >
+      {/* Stationary warm cream + pale-lilac editorial curved background (only on this section) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute -top-24 -right-24 w-[420px] h-[420px] sm:w-[640px] sm:h-[640px] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(245,240,247,0.95) 0%, rgba(245,240,247,0.45) 48%, rgba(251,247,242,0) 76%)',
+          }}
+        />
+        <div
+          className="absolute -bottom-32 -left-28 w-[380px] h-[380px] sm:w-[600px] sm:h-[600px] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(245,240,247,0.9) 0%, rgba(170,145,188,0.08) 45%, rgba(251,247,242,0) 75%)',
+          }}
+        />
+        <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
+          <path
+            d="M-120 680 C 220 510, 520 820, 920 610 C 1180 475, 1340 310, 1560 360 L 1560 980 L -120 980 Z"
+            fill="#F5F0F7"
+            fillOpacity="0.65"
+          />
+          <path
+            d="M-80 230 C 240 120, 480 340, 860 190 C 1130 85, 1320 175, 1520 110"
+            stroke="#AA91BC"
+            strokeOpacity="0.16"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M-100 540 C 280 410, 620 690, 1020 490 C 1240 380, 1390 420, 1540 340"
+            stroke="#AA91BC"
+            strokeOpacity="0.14"
+            strokeWidth="1.25"
+          />
+          <ellipse cx="720" cy="470" rx="420" ry="320" fill="#F5F0F7" fillOpacity="0.5" />
+        </svg>
+      </div>
+
       {/* Header */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 md:px-16 mb-6 sm:mb-8 text-center animate-fade-in">
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-plum-dark leading-tight">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 md:px-14 mb-4 sm:mb-6 text-center">
+        <p
+          className="text-[11px] sm:text-xs font-medium tracking-[0.26em] uppercase mb-2.5"
+          style={{ color: '#AA91BC' }}
+        >
+          THE PIECE EVERYONE LOVES
+        </p>
+        <h2
+          className="font-serif italic font-light text-4xl sm:text-5xl md:text-[3.5rem] leading-[1.06] tracking-[-0.01em]"
+          style={{ color: '#362345' }}
+        >
           Our Bestseller
         </h2>
       </div>
 
-      {/* Transparent WebGL cutout display: blends seamlessly into bg-pearl */}
-      <div className="w-full px-0 sm:px-6">
+      {/* Centered realistic transparent WebGL cutout model */}
+      <div className="relative z-10 w-full px-4 sm:px-6 flex flex-col items-center">
         <div
           onClick={handleActionClick}
-          className="relative w-full max-w-lg lg:max-w-xl mx-auto overflow-hidden cursor-pointer group"
+          className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[440px] mx-auto cursor-pointer"
           style={{ background: 'transparent' }}
         >
           <canvas
             ref={canvasRef}
             width={720}
-            height={1280}
+            height={1080}
             role="img"
-            aria-label={outfit?.name || 'The Golden Tiered Ensemble'}
-            className="w-full h-auto block mx-auto"
+            aria-label={displayName}
+            className="block w-full h-auto"
             style={{
               background: 'transparent',
               opacity: ready ? 1 : 0,
               transition: 'opacity 450ms ease-out',
-              aspectRatio: '720 / 1280',
+              aspectRatio: '720 / 1080',
             }}
           />
           <video
             ref={videoRef}
-            src="/assets/videos/featured-gold-alpha.mp4"
+            src="/assets/videos/bestseller_golden_alpha.mp4"
             muted
             loop
             playsInline
@@ -209,16 +266,29 @@ export default function FeaturedOutfit({ outfit, onViewDetails }: FeaturedOutfit
           />
         </div>
 
-        {/* View Details button under the video */}
-        <div className="mt-8 flex justify-center items-center px-4">
+        {/* Title, price & Discover CTA */}
+        <div className="mt-4 sm:mt-5 text-center px-2">
+          <h3
+            className="font-serif text-xl sm:text-2xl font-normal tracking-wide leading-snug"
+            style={{ color: '#362345' }}
+          >
+            {displayName}
+          </h3>
+          <p
+            className="mt-1.5 text-sm sm:text-[15px] font-medium tracking-[0.06em]"
+            style={{ color: '#AA91BC' }}
+          >
+            {formattedPrice}
+          </p>
           <button
             type="button"
             id="btn-featured-view-details"
             onClick={handleActionClick}
-            className="group inline-flex items-center gap-3 px-9 py-3.5 sm:px-10 sm:py-4 bg-plum-dark hover:bg-plum text-white text-[0.68rem] sm:text-xs font-semibold tracking-[0.25em] uppercase rounded-full shadow-[0_10px_35px_rgba(58,34,72,0.2)] hover:shadow-[0_14px_45px_rgba(58,34,72,0.3)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer border-none"
+            className="group/link mt-3.5 inline-flex items-center gap-2 pb-1 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase bg-transparent border-0 border-b cursor-pointer"
+            style={{ color: '#362345', borderColor: 'rgba(54,35,69,0.35)' }}
           >
-            <span>{outfit ? 'View Details' : 'Explore Collection'}</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            <span>DISCOVER THE LOOK</span>
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-1" />
           </button>
         </div>
       </div>
