@@ -403,7 +403,7 @@ export default function App() {
     return () => clearTimeout(id);
   };
 
-  const handleAddToCart = (product: Product, size?: string) => {
+  const handleAddToCart = (product: Product, size?: string, options?: { silentDrawer?: boolean }) => {
     if (!product || !product.id) return;
     if (!product.inStock) {
       showToast('Out of stock, redirecting to custom order form');
@@ -425,8 +425,10 @@ export default function App() {
       return [...prev, { product, quantity: 1, size: finalSize }];
     });
 
-    setIsCartOpen(true);
-    showToast(`Added "${product.name}" (${finalSize}) to your bag`);
+    if (!options?.silentDrawer) {
+      setIsCartOpen(true);
+      showToast(`Added "${product.name}" (${finalSize}) to your bag`);
+    }
   };
 
   const handleToggleWishlist = (product: Product) => {
@@ -584,10 +586,19 @@ export default function App() {
           {/* ═══ HERO PRESENTATION SLIDESHOW ═══ */}
           <Hero />
 
-          {/* ═══ FEATURED TOP OUTFIT SHOWCASE (ALWAYS VISIBLE) ═══ */}
+          {/* ═══ FEATURED 360° TURNTABLE SHOWCASE (ALWAYS VISIBLE) ═══ */}
           <FeaturedOutfit
             outfit={topOutfit}
             products={products}
+            cartCount={totalCartCount}
+            wishlist={wishlist}
+            onAddToCart={handleAddToCart}
+            onToggleWishlist={handleToggleWishlist}
+            onOpenCart={() => setIsCartOpen(true)}
+            onOpenSizeGuide={() => {
+              setPageWithHash('size-chart');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
             onViewDetails={(prod) => {
               if (prod) {
                 handleViewDetails(prod);
