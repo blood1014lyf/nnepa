@@ -241,7 +241,6 @@ export default function CollectionShopView({
     setDraftSortBy(sortBy);
     setDraftDepartments(selectedDepartments);
     setDraftSubcategories(selectedSubcategories);
-    setDraftColors(selectedColors);
     setDraftSizes(selectedSizes);
     setDraftInStockOnly(inStockOnly);
 

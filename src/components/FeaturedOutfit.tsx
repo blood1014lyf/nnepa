@@ -52,6 +52,10 @@ export default function FeaturedOutfit({ outfit, onViewDetails }: FeaturedOutfit
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true }) as WebGLRenderingContext | null;
     if (!gl) return;
 
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+
     const syncPlayback = () => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (inViewRef.current && !reduced) {
@@ -90,7 +94,9 @@ export default function FeaturedOutfit({ outfit, onViewDetails }: FeaturedOutfit
     gl.clearColor(0, 0, 0, 0);
 
     let raf = 0;
+    let vfcId = 0;
     let drawn = false;
+    let lastMediaTime = -1;
     const draw = () => {
       if (video.readyState >= 2 && video.videoWidth > 0) {
         try {
@@ -109,11 +115,25 @@ export default function FeaturedOutfit({ outfit, onViewDetails }: FeaturedOutfit
       }
     };
 
+    const hasVfc = typeof (video as any).requestVideoFrameCallback === 'function';
+    const onVfc = (_now: number, meta: { mediaTime: number }) => {
+      if (meta.mediaTime !== lastMediaTime || !drawn) {
+        lastMediaTime = meta.mediaTime;
+        draw();
+      }
+      vfcId = (video as any).requestVideoFrameCallback(onVfc);
+    };
+
     const loop = () => {
       if (!video.paused || !drawn) draw();
       raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
+
+    if (hasVfc) {
+      vfcId = (video as any).requestVideoFrameCallback(onVfc);
+    } else {
+      raf = requestAnimationFrame(loop);
+    }
 
     const onLoaded = () => {
       draw();
@@ -121,10 +141,6 @@ export default function FeaturedOutfit({ outfit, onViewDetails }: FeaturedOutfit
     };
     video.addEventListener('loadeddata', onLoaded);
     video.addEventListener('canplay', onLoaded);
-    video.addEventListener('ended', () => {
-      video.currentTime = 0;
-      syncPlayback();
-    });
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -145,7 +161,8 @@ export default function FeaturedOutfit({ outfit, onViewDetails }: FeaturedOutfit
     video.load();
 
     return () => {
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
+      if (hasVfc && vfcId) (video as any).cancelVideoFrameCallback?.(vfcId);
       io.disconnect();
       video.removeEventListener('loadeddata', onLoaded);
       video.removeEventListener('canplay', onLoaded);

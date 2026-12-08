@@ -587,7 +587,6 @@ export default function App() {
           {/* ═══ FEATURED TOP OUTFIT SHOWCASE (ALWAYS VISIBLE) ═══ */}
           <FeaturedOutfit
             outfit={topOutfit}
-            products={products}
             onViewDetails={(prod) => {
               if (prod) {
                 handleViewDetails(prod);
