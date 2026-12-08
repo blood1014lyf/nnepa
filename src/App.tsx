@@ -186,7 +186,12 @@ export default function App() {
   });
 
   const [activeOrderPublicId, setActiveOrderPublicId] = useState<string>('');
-  const topOutfit = products.length > 0 ? (products.find((p) => p.badge === 'Bestseller') || products[0]) : null;
+  const topOutfit =
+    products.length > 0
+      ? products.find((p) => p.id === 'nf_golden_tiered_ensemble') ||
+        products.find((p) => p.badge === 'Bestseller') ||
+        products[0]
+      : null;
 
   // Pull products dynamically on startup and verify admin session
   useEffect(() => {
